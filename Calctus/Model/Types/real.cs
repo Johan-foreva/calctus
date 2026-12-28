@@ -64,8 +64,8 @@ namespace Shapoco.Calctus.Model.Types {
         }
 
         public override int GetHashCode() => decimal.GetBits(Raw)[0];
-        public override string ToString() => Raw.ToString();
-        public string ToString(string format) => Raw.ToString(format);
+        public override string ToString() => Raw.ToString(CultureInfo.InvariantCulture);
+        public string ToString(string format) => Raw.ToString(format, CultureInfo.InvariantCulture);
 
         public int CompareTo(real other) => Raw.CompareTo(other.Raw);
 

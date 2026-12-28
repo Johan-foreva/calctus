@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using Shapoco.Calctus.Model.Types;
 using Shapoco.Calctus.Model.Mathematics;
 using Shapoco.Calctus.Model.Evaluations;
+using System.Globalization;
 
 namespace Shapoco.Calctus.Model.Formats {
     abstract class NumberFormatter {
@@ -85,17 +86,17 @@ namespace Shapoco.Calctus.Model.Formats {
                     exp = (int)Math.Floor((double)exp / 3) * 3;
                 }
                 var frac = val / RMath.Pow10(exp);
-                return frac.ToString(decFormat) + "e" + exp;
+                return frac.Raw.ToString(decFormat, CultureInfo.InvariantCulture) + "e" + exp;
             }
             else if (allowENotation && fs.ENotationEnabled && exp <= fs.ENotationExpNegativeMax) {
                 if (fs.ENotationAlignment) {
                     exp = (int)Math.Floor((double)exp / 3) * 3;
                 }
                 var frac = val * RMath.Pow10(-exp);
-                return frac.ToString(decFormat) + "e" + exp;
+                return frac.Raw.ToString(decFormat, CultureInfo.InvariantCulture) + "e" + exp;
             }
             else {
-                return val.ToString(decFormat);
+                return val.Raw.ToString(decFormat, CultureInfo.InvariantCulture);
             }
         }
 
