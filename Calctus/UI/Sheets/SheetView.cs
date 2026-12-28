@@ -327,11 +327,8 @@ namespace Shapoco.Calctus.UI.Sheets {
 
         public void Clear() {
             if (_sheet == null) return;
-            var ans = MessageBox.Show("Are you sure you want to delete all?", Application.ProductName, MessageBoxButtons.OKCancel, MessageBoxIcon.Exclamation);
-            if (ans == DialogResult.OK) {
-                BeforeCleared?.Invoke(this, EventArgs.Empty);
-                _operator.Clear();
-            }
+            BeforeCleared?.Invoke(this, EventArgs.Empty);
+            _operator.Clear();
         }
 
         public void ReplaceFormatterFunction(FuncDef func) {
